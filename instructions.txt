@@ -1,0 +1,83 @@
+1.Install python and set the path
+
+2.Create a folder and open that path in your terminal.
+
+3.Run the following commands:
+
+        a. py -m pip install --upgrade pip
+
+        b. py -m pip install --user virtualenv
+
+        c. py -m venv env
+
+        d. .\env\Scripts\activate
+
+        e. python -m pip install Django
+
+4.Run the django-admin command to start poject
+
+   django-admin startproject finaldwf
+ 
+   This will create folder named finaldwf and installed necessary files.
+
+5.Step inside the project directory that you have created
+
+   cd finaldwf
+
+Run a command to start the server.
+
+python3 manage.py runserver.
+
+In this repo it consists template, models and template inheritance workouts.
+
+Steps at high level:
+
+1. create myapp using command :  python manage.py startapp myapp
+
+2. inside myapp folder create static folder and add images and style files.
+
+3. add models in models.py.
+   
+    from django.db import models
+
+    class Booking(models.Model):
+        first_name = models.CharField(max_length=200)    
+        last_name = models.CharField(max_length=200)
+        guest_number = models.IntegerField()
+        comment = models.CharField(max_length=1000)
+
+        def __str__(self):
+            return self.first_name + ' ' + self.last_name
+
+    class Menu(models.Model):
+        name = models.CharField(max_length=200) 
+        price = models.IntegerField(null=False)         
+
+        def __str__(self):
+            return self.name
+
+4. register it in admin.py which is present in app folder.
+   
+    from .models import Menu
+    from .models import Booking
+    admin.site.register(Menu)
+
+5. in settings.py add the following details:
+
+   a. static information
+
+            STATICFILES_DIRS = [
+                os.path.join(BASE_DIR, 'myapp/static'),
+            ]
+
+            STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+   b. Installed apps add myapp name and configuration
+
+        INSTALLED_APPS = [ 'myapp.apps.MyappConfig', 'myapp', ]
+
+6. Add necessary urls in project folder urls file and app folder urls file.
+
+7. create super user using the command 
+    
+      python manage.py createsuperuser
